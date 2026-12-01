@@ -23,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     'hair-transplant-istanbul',
     'knee-replacement-turkey',
     'urology-istanbul',
+    'health-check-up-istanbul',
     ...PROCEDURE_SLUGS,
   ]
 
