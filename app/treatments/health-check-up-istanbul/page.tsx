@@ -1,9 +1,12 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Image from 'next/image'
 import Nav from '@/app/components/Nav'
 import TreatmentTheme from '@/app/components/TreatmentTheme'
+import TreatmentBase from '@/app/components/TreatmentBase'
 import RelatedTreatments from '@/app/components/RelatedTreatments'
 import Footer from '@/app/components/Footer'
+import HeroPackageCard from '@/app/components/HeroPackageCard'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/treatments/health-check-up-istanbul' },
@@ -124,16 +127,11 @@ export default function HealthCheckUpPage() {
   return (
     <div className="tp">
       <TreatmentTheme />
+      <TreatmentBase />
       <style>{`
-        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-        html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
-        body{font-family:'Inter',sans-serif;color:#1a1a1a;background:#fff}
-        a{text-decoration:none;color:inherit}
-        .inner{max-width:1160px;margin:0 auto;padding:0 2.5rem}
         .hero{padding:100px 0 80px;position:relative;overflow:hidden}
         .hero-inner{position:relative;z-index:1;max-width:720px}
         .breadcrumb{font-size:12px;margin-bottom:1.25rem}
-        .breadcrumb span{margin:0 6px}
         .kicker{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem}
         h1{font-family:'DM Serif Display',serif;font-size:clamp(34px,4.5vw,56px);line-height:1.1;letter-spacing:-.025em;margin-bottom:1rem;font-weight:400}
         h1 em{font-style:italic}
@@ -141,10 +139,8 @@ export default function HealthCheckUpPage() {
         .hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
         .btn-primary{border:none;padding:14px 26px;border-radius:10px;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:8px;transition:transform .2s;cursor:pointer;font-family:'Inter',sans-serif}
         .btn-ghost{padding:14px 26px;font-size:15px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-family:'Inter',sans-serif}
-        .trust-row{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:1.5rem}
         .trust-item{display:flex;align-items:center;gap:7px;font-size:12.5px}
         .trust-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
-        .sec{padding:5rem 0}
         h2{font-family:'DM Serif Display',serif;font-size:clamp(26px,3vw,38px);font-weight:400;letter-spacing:-.02em;line-height:1.2;margin-bottom:1rem}
         .lead{font-size:15px;color:var(--muted);line-height:1.7;max-width:640px}
         .note-box{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:1.5rem;margin-top:2rem}
@@ -161,6 +157,8 @@ export default function HealthCheckUpPage() {
         .pkg-link{font-size:13px;color:var(--green);font-weight:600;margin-top:.6rem;display:inline-flex;gap:4px}
         .pkg-link:hover{text-decoration:underline}
         .small{font-size:12.5px;color:var(--muted);margin-top:1rem;line-height:1.6;max-width:820px}
+        .results-photo{margin-top:2rem;border-radius:16px;overflow:hidden;aspect-ratio:16/7}
+        .results-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
         .two{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:2rem}
         .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.5rem}
         .card h3{font-family:'DM Serif Display',serif;font-size:20px;font-weight:400;margin-bottom:.6rem}
@@ -172,7 +170,6 @@ export default function HealthCheckUpPage() {
         .tl span{color:var(--muted);font-size:14.5px}
         .faq-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:2.5rem}
         .faq-item{border-bottom:1px solid var(--line)}
-        .faq-item:last-child{border-bottom:none}
         .faq-q{width:100%;text-align:left;padding:1.25rem 1.5rem;background:#fff;cursor:pointer;font-size:15px;font-weight:500;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:1rem;list-style:none}
         .faq-q::-webkit-details-marker{display:none}
         .faq-q:hover{background:var(--band)}
@@ -180,11 +177,11 @@ export default function HealthCheckUpPage() {
         .cta-box{background:var(--ink);border-radius:20px;padding:3rem;text-align:center}
         .cta-box h2{color:#fff!important;margin-bottom:.75rem}
         .cta-box p{font-size:15px;color:rgba(255,255,255,.8);line-height:1.7;margin:0 auto 2rem;max-width:500px}
-        .cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
         .btn-cta-w{background:#fff;color:var(--ink);padding:14px 28px;border-radius:10px;font-size:15px;font-weight:600;display:inline-flex}
         .btn-cta-o{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);padding:14px 28px;border-radius:10px;font-size:15px;display:inline-flex}
         .btn-cta-o:hover{background:rgba(255,255,255,.1)}
         @media(max-width:900px){.pkg-grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+        @media(max-width:600px){.results-photo{aspect-ratio:4/3}.results-photo img{object-position:60% 40%}}
         @media(max-width:600px){.inner{padding:0 1.25rem}.hero{padding:80px 0 60px}.cta-box{padding:2rem 1.25rem}.cta-btns{flex-direction:column;align-items:center}}
       `}</style>
 
@@ -202,6 +199,7 @@ export default function HealthCheckUpPage() {
 
       <section className="hero">
         <div className="inner">
+          <div className="hero-split">
           <div className="hero-inner">
             <div className="breadcrumb">
               <Link href="/">Home</Link><span>&rsaquo;</span>
@@ -222,6 +220,14 @@ export default function HealthCheckUpPage() {
                 <div key={t} className="trust-item"><div className="trust-dot"></div>{t}</div>
               ))}
             </div>
+          </div>
+            <HeroPackageCard items={[
+              'The check-up tests and consultations confirmed in your quote',
+              'Airport transfers in Istanbul',
+              'Hotel accommodation near the hospital',
+              'An interpreter at your appointments',
+              'An English-language report, sent to your GP on request',
+            ]} href="#results" />
           </div>
         </div>
       </section>
@@ -275,6 +281,9 @@ export default function HealthCheckUpPage() {
         <div className="inner">
           <div className="kicker">Your results</div>
           <h2>Who explains your results, and what happens next</h2>
+          <div className="results-photo">
+            <Image src="/photos/health-check-up-consultation.jpg" alt="Illustrative image: a doctor going through results on a tablet with a patient" width={1536} height={864} sizes="(max-width:1280px) 100vw, 1200px" />
+          </div>
           <div className="two">
             <div className="card">
               <h3>At the hospital</h3>

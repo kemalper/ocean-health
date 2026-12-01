@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
 import Nav from '@/app/components/Nav'
 import TreatmentTheme from '@/app/components/TreatmentTheme'
+import TreatmentBase from '@/app/components/TreatmentBase'
 import RelatedTreatments from '@/app/components/RelatedTreatments'
 import YourTimeline from '@/app/components/YourTimeline'
 import UKPatientInfo from '@/app/components/UKPatientInfo'
 import Footer from '@/app/components/Footer'
+import HeroPackageCard from '@/app/components/HeroPackageCard'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/treatments/dental-istanbul' },
@@ -100,67 +102,33 @@ export default function DentalIstanbulPage() {
   return (
     <div className="tp">
       <TreatmentTheme />
+      <TreatmentBase />
       <style>{`
-        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-        html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
-        body{font-family:'Inter',sans-serif;color:#1a1a1a;background:#fff}
-        a{text-decoration:none;color:inherit}
-        .inner{max-width:1160px;margin:0 auto;padding:0 2.5rem}
 .nav-links a:hover{color:#0559F0}
-        .btn-
-.btn-nav:hover{background:#0559F0;color:#fff!important}
         .hero{background:linear-gradient(135deg,#0A2150 0%,#0438A6 50%,#0559F0 100%);padding:100px 0 80px;position:relative;overflow:hidden}
         .hero::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(52,152,219,.2) 0%,transparent 70%);top:-100px;right:-100px;pointer-events:none}
         .hero-inner{position:relative;z-index:1}
-        .breadcrumb{font-size:12px;color:rgba(255,255,255,.5);margin-bottom:1.25rem}
-        .breadcrumb a{color:rgba(255,255,255,.5)}
-        .breadcrumb span{margin:0 6px}
-        .kicker{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8FD8FF;margin-bottom:1rem}
         h1{font-family:'DM Serif Display',serif;font-size:clamp(34px,4.5vw,56px);line-height:1.1;letter-spacing:-.025em;color:#fff;margin-bottom:1rem;font-weight:400;max-width:700px}
-        h1 em{font-style:italic;color:#8FD8FF}
         .hero-sub{font-size:16px;color:rgba(255,255,255,.72);line-height:1.75;margin-bottom:2rem;font-weight:300;max-width:560px}
         .hero-stats{display:flex;gap:2rem;flex-wrap:wrap;margin-bottom:2rem}
         .hero-stat-n{font-family:'DM Serif Display',serif;font-size:28px;color:#8FD8FF;font-weight:400;line-height:1}
         .hero-stat-l{font-size:12px;color:rgba(255,255,255,.6);margin-top:3px}
-        .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
-        .btn-primary{background:#fff;color:#0A2150;border:none;padding:14px 26px;border-radius:10px;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:8px;transition:transform .2s,box-shadow .2s;cursor:pointer;font-family:'Inter',sans-serif;box-shadow:0 4px 20px rgba(0,0,0,.2)}
         .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.3)}
         .btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);padding:14px 26px;border-radius:10px;font-size:15px;display:inline-flex;align-items:center;gap:8px;transition:all .2s;cursor:pointer;font-family:'Inter',sans-serif}
         .btn-ghost:hover{background:rgba(255,255,255,.1)}
-        .trust-row{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:1.5rem}
-        .trust-item{display:flex;align-items:center;gap:7px;font-size:12.5px;color:rgba(255,255,255,.75)}
-        .trust-dot{width:7px;height:7px;border-radius:50%;background:#8FD8FF;flex-shrink:0}
-        .sec{padding:5rem 0}
-        .sec.bg{background:#F3F7FE}
-        .sec.border{border-top:1px solid #DCE6F5;border-bottom:1px solid #DCE6F5}
-        h2{font-family:'DM Serif Display',serif;font-size:clamp(26px,3vw,38px);font-weight:400;color:#1a1a1a;letter-spacing:-.02em;line-height:1.2;margin-bottom:1rem}
-        .proc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:2rem}
         .proc-card{background:#fff;border:1px solid #DCE6F5;border-radius:16px;padding:1.5rem;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s}
-        .proc-card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.08);border-color:#8FD8FF}
         .proc-card.featured{border-color:#0438A6;background:#E6EFFE}
-        .proc-name{font-size:15px;font-weight:600;color:#1a1a1a;margin-bottom:.4rem}
-        .proc-desc{font-size:13px;color:#777;line-height:1.65;font-weight:300;margin-bottom:1rem;flex:1}
-        .proc-footer{display:flex;justify-content:space-between;align-items:center;padding-top:.85rem;border-top:1px solid #F3F7FE;margin-top:auto}
         .proc-price{font-size:14px;font-weight:600;color:#0438A6}
         .proc-uk{font-size:11px;color:#aaa;margin-top:2px}
         .proc-link{font-size:12px;color:#0438A6;font-weight:600;margin-top:.75rem;display:inline-flex;align-items:center;gap:4px}
-        .faq-list{display:flex;flex-direction:column;border:1px solid #DCE6F5;border-radius:16px;overflow:hidden;margin-top:2.5rem}
-        .faq-item{border-bottom:1px solid #DCE6F5}
-        .faq-item:last-child{border-bottom:none}
         .faq-q{width:100%;text-align:left;padding:1.25rem 1.5rem;background:#fff;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:15px;font-weight:500;color:#1a1a1a;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:background .2s}
-        .faq-q:hover{background:#F3F7FE}
-        .faq-a{padding:0 1.5rem 1.25rem;font-size:14px;color:#666;line-height:1.75;font-weight:300}
         .cta-box{background:linear-gradient(135deg,#0A2150,#0559F0);border-radius:20px;padding:3rem;text-align:center}
-        .cta-box h2{color:#fff;margin-bottom:.75rem}
         .cta-box p{font-size:15px;color:rgba(255,255,255,.65);font-weight:300;line-height:1.7;margin-bottom:2rem;max-width:480px;margin-left:auto;margin-right:auto}
-        .cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
         .btn-cta-w{background:#fff;color:#0A2150;border:none;padding:14px 28px;border-radius:10px;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s}
         .btn-cta-w:hover{background:#E6EFFE}
         .btn-cta-o{background:transparent;color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.3);padding:14px 28px;border-radius:10px;font-size:15px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s}
         .btn-cta-o:hover{background:rgba(255,255,255,.1);color:#fff}
         footer{background:#111;padding:3rem 0 2rem}
-        .footer-legal{font-size:11.5px;color:#444;line-height:1.8}
-        .footer-legal em{color:#333;font-style:normal;font-size:11px}
         @media(max-width:900px){.proc-grid{grid-template-columns:1fr 1fr}}
         @media(max-width:600px){.proc-grid{grid-template-columns:1fr}.inner{padding:0 1.25rem}.hero{padding:80px 0 60px}.cta-btns{flex-direction:column;align-items:center}}
       `}</style>
@@ -178,7 +146,9 @@ export default function DentalIstanbulPage() {
       <Nav />
 
       <section className="hero">
-        <div className="inner hero-inner">
+        <div className="inner">
+          <div className="hero-split">
+          <div className="hero-inner">
           <div className="breadcrumb">
             <a href="/">Home</a><span>›</span>
             <a href="/#services">Treatments</a><span>›</span>
@@ -211,6 +181,9 @@ export default function DentalIstanbulPage() {
             {['Licensed partner clinics','CE-marked implant systems','Clear package pricing','7–10 day treatment timeline'].map(t => (
               <div key={t} className="trust-item"><div className="trust-dot"></div>{t}</div>
             ))}
+          </div>
+        </div>
+            <HeroPackageCard />
           </div>
         </div>
       </section>
