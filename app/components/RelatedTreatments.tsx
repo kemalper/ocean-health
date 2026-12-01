@@ -39,10 +39,10 @@ const RELATED: Record<string, string[]> = {
   'dental-implants-turkey': ['dental-istanbul', 'knee-replacement-turkey', 'rhinoplasty-istanbul'],
   'knee-replacement-turkey': ['neurosurgery-istanbul', 'dental-implants-turkey', 'ophthalmology-istanbul'],
   'lasik-istanbul': ['ophthalmology-istanbul', 'dental-istanbul', 'rhinoplasty-istanbul'],
-  'ophthalmology-istanbul': ['lasik-istanbul', 'knee-replacement-turkey', 'dental-istanbul'],
+  'ophthalmology-istanbul': ['lasik-istanbul', 'knee-replacement-turkey', 'health-check-up-istanbul'],
   'neurosurgery-istanbul': ['lumbar-disc-istanbul', 'cervical-disc-istanbul', 'deep-brain-stimulation-turkey'],
   'deep-brain-stimulation-turkey': ['neurosurgery-istanbul', 'knee-replacement-turkey', 'ophthalmology-istanbul'],
-  'urology-istanbul': ['plastic-surgery-istanbul', 'neurosurgery-istanbul', 'hair-transplant-istanbul'],
+  'urology-istanbul': ['plastic-surgery-istanbul', 'neurosurgery-istanbul', 'health-check-up-istanbul'],
   'health-check-up-istanbul': ['urology-istanbul', 'ophthalmology-istanbul', 'dental-istanbul'],
 }
 

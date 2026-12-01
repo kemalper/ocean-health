@@ -91,6 +91,10 @@ const faqs = [
     a: 'No. A check-up is a set of tests chosen by age and sex. Keep attending your NHS screening invitations, such as cervical, breast and bowel screening. If you have symptoms, see your GP rather than waiting for a check-up.',
   },
   {
+    q: 'Is this a full body check-up?',
+    a: 'Not in the sense of a whole-body scan. People often use "full body check-up" to mean a broad set of tests, and that is what these packages are: blood and urine tests, a heart tracing, a chest X-ray, an abdominal ultrasound and doctor consultations, with more in the Comprehensive package. They do not include whole-body MRI or CT scans or genetic tests. Each package’s tests are listed above, and your quote confirms the final list.',
+  },
+  {
     q: 'Who explains my results?',
     a: 'A doctor at the hospital reviews your results with you and explains them. You receive an English-language report, and we can send it to your GP on request. Ocean Health & Travel is a coordinator: we do not interpret results or give medical advice.',
   },

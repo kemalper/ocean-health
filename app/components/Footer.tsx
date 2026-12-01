@@ -22,6 +22,7 @@ const treatments: [string, string][] = [
   ['/treatments/deep-brain-stimulation-turkey', 'Deep brain stimulation'],
   ['/treatments/hair-transplant-istanbul', 'Hair transplantation'],
   ['/treatments/urology-istanbul', 'Urology & men’s health'],
+  ['/treatments/health-check-up-istanbul', 'Health check-up'],
 ]
 
 export default function Footer({ note }: { note?: string }) {
