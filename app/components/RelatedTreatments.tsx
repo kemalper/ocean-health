@@ -28,6 +28,7 @@ const ALL: Record<string, { title: string; desc: string }> = {
   'aesthetic-medicine-istanbul': { title: 'Aesthetic medicine', desc: 'Hydrafacial, mesotherapy, Scarlet X' },
   'lumbar-disc-istanbul': { title: 'Lumbar disc surgery', desc: 'Decompression for sciatica' },
   'cervical-disc-istanbul': { title: 'Cervical disc surgery', desc: 'ACDF or disc replacement' },
+  'health-check-up-istanbul': { title: 'Health check-up', desc: 'Check-up packages with an English report' },
 }
 
 const RELATED: Record<string, string[]> = {
@@ -42,6 +43,7 @@ const RELATED: Record<string, string[]> = {
   'neurosurgery-istanbul': ['lumbar-disc-istanbul', 'cervical-disc-istanbul', 'deep-brain-stimulation-turkey'],
   'deep-brain-stimulation-turkey': ['neurosurgery-istanbul', 'knee-replacement-turkey', 'ophthalmology-istanbul'],
   'urology-istanbul': ['plastic-surgery-istanbul', 'neurosurgery-istanbul', 'hair-transplant-istanbul'],
+  'health-check-up-istanbul': ['urology-istanbul', 'ophthalmology-istanbul', 'dental-istanbul'],
 }
 
 export default function RelatedTreatments({ current, related }: { current: string; related?: string[] }) {

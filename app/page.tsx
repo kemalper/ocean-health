@@ -89,6 +89,7 @@ const ROWS: { name: string; link: string; img: string; summary: string; price: s
   { name: 'Dental', link: '/treatments/dental-istanbul', img: '/treatments/dental.jpg', summary: 'Implants, zirconium crowns and veneers, smile design, orthodontics, root canal', price: 'Implants from £350 each' },
   { name: 'Hair transplantation', link: '/treatments/hair-transplant-istanbul', img: '/hair-transplant.jpg', summary: 'FUE and DHI techniques, PRP for hair restoration', price: 'Contact us for pricing' },
   { name: 'Aesthetic medicine', link: '/treatments/aesthetic-medicine-istanbul', img: '/treatments/aesthetic.jpg', summary: 'Hydrafacial, mesotherapy, Scarlet X, PRP and PRF, microneedling, peels', price: 'From £180' },
+  { name: 'Health check-up', link: '/treatments/health-check-up-istanbul', img: '/treatments/consultation.jpg', summary: 'Essential and comprehensive check-up packages with an English-language report', price: 'Package price on request' },
 ]
 
 const ICON = { width: 22, height: 22, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const

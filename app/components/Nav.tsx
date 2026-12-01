@@ -21,6 +21,7 @@ const GROUPS: Group[] = [
   { title: 'More treatments', sub: 'Other specialties', items: [
     ['Hair transplant', T + 'hair-transplant-istanbul'], ['Eye surgery', T + 'ophthalmology-istanbul'],
     ['LASIK', T + 'lasik-istanbul'], ['Knee replacement', T + 'knee-replacement-turkey'], ['Urology', T + 'urology-istanbul'],
+    ['Health check-up', T + 'health-check-up-istanbul'],
   ] },
 ]
 
