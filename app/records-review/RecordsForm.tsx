@@ -2,22 +2,16 @@
 import { useState, useRef, useCallback } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore'
+import { addDoc, collection, doc, serverTimestamp, setDoc } from 'firebase/firestore'
 import { ref as storageRef, uploadBytes } from 'firebase/storage'
 import { db, storage } from '@/app/lib/firebase'
+import { makeCaseRef } from '@/app/lib/caseRef'
 import { PROCEDURES } from '@/app/lib/procedures'
 
-// Online submission is switched off: the deployed Firebase rules reject this form (see
-// docs/records-review-outage.md). Set to true only after the planned fix is in place.
+// Online submission is switched off until the 'enquiries' records-review rule and the Storage
+// 'oht/' rule are deployed and tested (docs/records-review-rules-draft.md).
 const ONLINE_SUBMISSION_ENABLED = false
 const WA_URL = 'https://wa.me/447441904858?text=Hello%2C%20I%27d%20like%20to%20request%20a%20package%20quote'
-
-const REF_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
-function makeCaseRef(): string {
-  const arr = new Uint32Array(6)
-  crypto.getRandomValues(arr)
-  return Array.from(arr, n => REF_ALPHABET[n % REF_ALPHABET.length]).join('')
-}
 
 const EXTRA: { slug: string; name: string }[] = [
   { slug: 'rhinoplasty-istanbul', name: 'Rhinoplasty' },
@@ -51,6 +45,22 @@ const TIMING = [
 const MAX_FILE = 15 * 1024 * 1024
 const MAX_FILES = 10
 const OK_TYPES = ['application/pdf', 'image/jpeg', 'image/png', 'image/heic', 'image/heif', 'image/webp']
+const EXT_TYPES: Record<string, string> = {
+  pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png',
+  heic: 'image/heic', heif: 'image/heif', webp: 'image/webp',
+}
+// Some browsers send HEIC (and other files) with an empty or non-standard type; the Storage rule
+// only accepts the types above, so set the content type explicitly.
+function contentTypeOf(f: File): string {
+  if (OK_TYPES.includes(f.type)) return f.type
+  return EXT_TYPES[(f.name.split('.').pop() || '').toLowerCase()] ?? f.type
+}
+const toIntOrNull = (v: string) => {
+  const t = v.trim()
+  if (!t) return null
+  const n = Number(t)
+  return Number.isFinite(n) ? Math.round(n) : NaN
+}
 
 const EMPTY = {
   procedure: '', fullName: '', age: '', country: '', email: '', phone: '',
@@ -71,6 +81,7 @@ export default function RecordsForm() {
   const [submitting, setSubmitting] = useState(false)
   const [submitErr, setSubmitErr] = useState('')
   const [doneRef, setDoneRef] = useState<string | null>(null)
+  const [failedFiles, setFailedFiles] = useState<string[]>([])
   const fileInput = useRef<HTMLInputElement>(null)
   const topRef = useRef<HTMLDivElement>(null)
 
@@ -92,7 +103,7 @@ export default function RecordsForm() {
     setFileErr('')
     const ok: File[] = []
     for (const f of Array.from(list)) {
-      if (f.size > MAX_FILE) { setFileErr(`"${f.name}" is over 15MB. Please compress it or send a smaller file.`); continue }
+      if (f.size >= MAX_FILE) { setFileErr(`"${f.name}" is 15MB or larger. Please compress it or send a smaller file.`); continue }
       const okType = OK_TYPES.includes(f.type) || /\.(pdf|jpe?g|png|heic|heif|webp)$/i.test(f.name)
       if (!okType) { setFileErr(`"${f.name}" is not a supported type. Upload PDF or image files.`); continue }
       ok.push(f)
@@ -114,76 +125,129 @@ export default function RecordsForm() {
     for (const k of ['procedure', 'fullName', 'age', 'country', 'email'] as const) if (!String(form[k]).trim()) errs[k] = true
     if (form.email && !/^\S+@\S+\.\S+$/.test(form.email)) errs.email = true
     const age = Number(form.age)
-    if (form.age && (!Number.isFinite(age) || age < 18 || age > 100)) errs.age = true
+    if (form.age && (!Number.isInteger(age) || age < 18 || age > 100)) errs.age = true
+    const heightCm = toIntOrNull(form.heightCm)
+    const weightKg = toIntOrNull(form.weightKg)
+    if (heightCm !== null && !(heightCm >= 50 && heightCm <= 250)) errs.heightCm = true
+    if (weightKg !== null && !(weightKg >= 20 && weightKg <= 350)) errs.weightKg = true
     if (conds.length === 0) errs.conds = true
     if (!consent) errs.consent = true
     setErrors(errs)
     if (Object.keys(errs).length) { setSubmitErr('Please complete the highlighted fields.'); return }
     setSubmitErr('')
     setSubmitting(true)
+    const name = (all.find(a => a.slug === form.procedure)?.name ?? form.procedure).slice(0, 119)
+    const safeNames = files.map((f, i) => `${i + 1}_${f.name.replace(/[^\w.\-]+/g, '_').slice(0, 80)}`)
+    const pathsFor = (ref: string) => safeNames.map(n => `oht/${ref}/${n}`)
+    const contact: { fullName: string; email: string; phone?: string; country: string } = {
+      fullName: form.fullName.trim().slice(0, 150),
+      email: form.email.trim().slice(0, 200),
+      country: form.country.trim().slice(0, 80),
+    }
+    if (form.phone.trim()) contact.phone = form.phone.trim().slice(0, 30)
+    const payload = (caseRef: string) => ({
+      status: 'new',
+      caseRef,
+      sourceChannel: 'records-review',
+      procedure: form.procedure,
+      procedureName: name,
+      timing: form.timing,
+      contact,
+      age,
+      health: {
+        mainConcern: form.mainConcern.trim().slice(0, 2000),
+        heightCm,
+        weightKg,
+        conditions: conds,
+        medicationsAllergies: form.medications.trim().slice(0, 2000),
+      },
+      howHeard: form.howHeard.trim().slice(0, 200),
+      consentGiven: true,
+      documents: pathsFor(caseRef),
+      createdAt: serverTimestamp(),
+    })
+
+    // 1) Save the enquiry first. It lists the exact file paths; the Storage rule only accepts
+    //    uploads to a path listed in a recent records-review enquiry.
+    let caseRef: string
     try {
-      const caseRef = makeCaseRef()
-      const paths: string[] = []
-      for (const f of files) {
-        const safe = f.name.replace(/[^\w.\-]+/g, '_').slice(0, 80)
-        const path = `patients/${caseRef}/documents/${Date.now()}_${safe}`
-        await uploadBytes(storageRef(storage, path), f)
-        paths.push(path)
-      }
-      const name = all.find(a => a.slug === form.procedure)?.name ?? form.procedure
-      await addDoc(collection(db, 'cases'), {
-        status: 'patient_submitted',
-        specialty: form.procedure,
-        caseRef,
-        sourceChannel: 'oht-records-review',
-        completedBy: 'patient',
-        patient: { fullName: form.fullName.trim(), age, country: form.country.trim(), email: form.email.trim(), phone: form.phone.trim() },
-        enquiry: {
-          procedureName: name,
-          mainConcern: form.mainConcern.trim(),
-          heightCm: form.heightCm.trim(),
-          weightKg: form.weightKg.trim(),
-          timing: form.timing,
-          conditions: conds,
-          medicationsAllergies: form.medications.trim(),
-          howHeard: form.howHeard.trim(),
-        },
-        consentGiven: true,
-        documents: paths,
-        createdAt: serverTimestamp(),
-      })
+      caseRef = makeCaseRef()
       try {
-        await addDoc(collection(db, 'mail'), {
-          to: 'kemalper@gmail.com',
-          message: {
-            subject: `Yeni kayıt incelemesi: ${name} - Ref: ${caseRef}`,
-            text: `Yeni bir ön inceleme formu dolduruldu.\n\nReferans: ${caseRef}\nİşlem: ${name}\nDosya sayısı: ${paths.length}\n\nDetaylar Firebase panelinde (cases).`,
-          },
-        })
-      } catch (e) {
-        console.error('mail notification failed', e)
+        await setDoc(doc(db, 'enquiries', caseRef), payload(caseRef))
+      } catch (err) {
+        // An existing ID is an update, which the rules deny (same code as an invalid payload). Retry once.
+        if ((err as { code?: string })?.code !== 'permission-denied') throw err
+        caseRef = makeCaseRef()
+        await setDoc(doc(db, 'enquiries', caseRef), payload(caseRef))
       }
-      setDoneRef(caseRef)
-      topRef.current?.scrollIntoView({ behavior: 'auto', block: 'start' })
     } catch {
       setSubmitErr('We could not submit your form. Check your connection and try again, or message us on WhatsApp.')
-    } finally {
       setSubmitting(false)
+      return
     }
+
+    // 2) Upload files one at a time; a failed file does not stop the rest.
+    const failed: string[] = []
+    const paths = pathsFor(caseRef)
+    for (let i = 0; i < files.length; i++) {
+      try {
+        await uploadBytes(storageRef(storage, paths[i]), files[i], { contentType: contentTypeOf(files[i]) })
+      } catch (e) {
+        console.error('upload failed', e)
+        failed.push(files[i].name)
+      }
+    }
+
+    // 3) Notification, best effort. No name, contact details or health data.
+    try {
+      const text = [
+        'Kaynak: Kayıt incelemesi',
+        '',
+        `Ref: ${caseRef}`,
+        `İşlem: ${name}`,
+        `Dosya: ${files.length - failed.length}/${files.length} yüklendi`,
+        '',
+        'Detaylar Firebase panelinde (enquiries, Storage oht/).',
+      ].join('\n').slice(0, 499)
+      await addDoc(collection(db, 'mail'), {
+        to: 'kemalper@gmail.com',
+        message: { subject: `Yeni OHT talebi — Ref: ${caseRef}`, text },
+      })
+    } catch (e) {
+      console.error('mail notification failed', e)
+    }
+
+    setFailedFiles(failed)
+    setDoneRef(caseRef)
+    setSubmitting(false)
+    topRef.current?.scrollIntoView({ behavior: 'auto', block: 'start' })
   }
 
   const er = (k: string) => (errors[k] ? ' bad' : '')
 
   if (doneRef) {
-    const wa = `https://wa.me/447441904858?text=${encodeURIComponent(`Hello, I just sent my details for review. Reference ${doneRef}`)}`
+    // A button, not a link: GA outbound-click tracking would record the URL, which contains the ref.
+    const openWhatsApp = () => {
+      const text = doneRef === 'DONE'
+        ? 'Hello, I just sent my details for review.'
+        : failedFiles.length
+          ? `Hello, my reference is ${doneRef}. Some of my files did not upload; I'd like to send them here.`
+          : `Hello, I just sent my details for review. Reference ${doneRef}`
+      window.open(`https://wa.me/447441904858?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer')
+    }
     return (
       <div className="rf" ref={topRef}>
         <style>{CSS}</style>
         <div className="done">
           <h2>Thank you. Your details have been received.</h2>
           {doneRef !== 'DONE' && <p>Your reference is <b>{doneRef}</b>. Keep it if you contact us.</p>}
+          {failedFiles.length > 0 && (
+            <div className="err" role="alert">
+              {failedFiles.length === 1 ? 'This file' : 'These files'} did not upload: {failedFiles.join(', ')}. Your details were received. Please send {failedFiles.length === 1 ? 'it' : 'them'} on WhatsApp, quoting your reference.
+            </div>
+          )}
           <p>We pass your information to the treating team and come back to you with their view and a package quote. For neurosurgery the treating neurosurgeon reviews your imaging first. This is not a medical consultation, and in an emergency you should use emergency services.</p>
-          <a className="btn" href={wa} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
+          <button type="button" className="btn" onClick={openWhatsApp}>Message us on WhatsApp</button>
         </div>
       </div>
     )
@@ -220,21 +284,21 @@ export default function RecordsForm() {
           <label htmlFor="timing">When are you hoping to travel?</label>
           <select id="timing" value={form.timing} onChange={e => set('timing', e.target.value)}>
             <option value="">Select…</option>
-            {TIMING.map(([v, l]) => <option key={v} value={l}>{l}</option>)}
+            {TIMING.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
         </div>
-        <div className={'f' + er('fullName')}><label htmlFor="fullName">Full name<span>*</span></label><input id="fullName" autoComplete="name" value={form.fullName} onChange={e => set('fullName', e.target.value)} /></div>
+        <div className={'f' + er('fullName')}><label htmlFor="fullName">Full name<span>*</span></label><input id="fullName" autoComplete="name" maxLength={150} value={form.fullName} onChange={e => set('fullName', e.target.value)} /></div>
         <div className={'f' + er('age')}><label htmlFor="age">Age<span>*</span></label><input id="age" type="number" inputMode="numeric" value={form.age} onChange={e => set('age', e.target.value)} /><small>You must be 18 or over.</small></div>
-        <div className={'f' + er('country')}><label htmlFor="country">Country of residence<span>*</span></label><input id="country" autoComplete="country-name" value={form.country} onChange={e => set('country', e.target.value)} /></div>
-        <div className={'f' + er('email')}><label htmlFor="email">Email<span>*</span></label><input id="email" type="email" autoComplete="email" value={form.email} onChange={e => set('email', e.target.value)} /></div>
-        <div className="f"><label htmlFor="phone">Phone or WhatsApp (optional)</label><input id="phone" type="tel" autoComplete="tel" placeholder="+44 …" value={form.phone} onChange={e => set('phone', e.target.value)} /></div>
+        <div className={'f' + er('country')}><label htmlFor="country">Country of residence<span>*</span></label><input id="country" autoComplete="country-name" maxLength={80} value={form.country} onChange={e => set('country', e.target.value)} /></div>
+        <div className={'f' + er('email')}><label htmlFor="email">Email<span>*</span></label><input id="email" type="email" autoComplete="email" maxLength={200} value={form.email} onChange={e => set('email', e.target.value)} /></div>
+        <div className="f"><label htmlFor="phone">Phone or WhatsApp (optional)</label><input id="phone" type="tel" autoComplete="tel" maxLength={30} placeholder="+44 …" value={form.phone} onChange={e => set('phone', e.target.value)} /></div>
         <div className="f two">
-          <div><label htmlFor="heightCm">Height, cm (optional)</label><input id="heightCm" type="number" inputMode="numeric" value={form.heightCm} onChange={e => set('heightCm', e.target.value)} /></div>
-          <div><label htmlFor="weightKg">Weight, kg (optional)</label><input id="weightKg" type="number" inputMode="numeric" value={form.weightKg} onChange={e => set('weightKg', e.target.value)} /></div>
+          <div className={er('heightCm').trim()}><label htmlFor="heightCm">Height, cm (optional)</label><input id="heightCm" type="number" inputMode="numeric" min={50} max={250} value={form.heightCm} onChange={e => set('heightCm', e.target.value)} /></div>
+          <div className={er('weightKg').trim()}><label htmlFor="weightKg">Weight, kg (optional)</label><input id="weightKg" type="number" inputMode="numeric" min={20} max={350} value={form.weightKg} onChange={e => set('weightKg', e.target.value)} /></div>
         </div>
       </div>
 
-      <div className="f"><label htmlFor="mainConcern">What would you like to change or treat? (optional)</label><textarea id="mainConcern" rows={4} value={form.mainConcern} onChange={e => set('mainConcern', e.target.value)} /></div>
+      <div className="f"><label htmlFor="mainConcern">What would you like to change or treat? (optional)</label><textarea id="mainConcern" rows={4} maxLength={2000} value={form.mainConcern} onChange={e => set('mainConcern', e.target.value)} /></div>
 
       <fieldset className={'f' + er('conds')}>
         <legend>Does any of this apply to you?<span>*</span></legend>
@@ -245,7 +309,7 @@ export default function RecordsForm() {
         </div>
       </fieldset>
 
-      <div className="f"><label htmlFor="medications">Current medicines and allergies (optional)</label><textarea id="medications" rows={3} value={form.medications} onChange={e => set('medications', e.target.value)} /></div>
+      <div className="f"><label htmlFor="medications">Current medicines and allergies (optional)</label><textarea id="medications" rows={3} maxLength={2000} value={form.medications} onChange={e => set('medications', e.target.value)} /></div>
 
       <div className="f">
         <label>Photos and records (optional)</label>
@@ -269,7 +333,7 @@ export default function RecordsForm() {
         )}
       </div>
 
-      <div className="f"><label htmlFor="howHeard">How did you hear about us? (optional)</label><input id="howHeard" value={form.howHeard} onChange={e => set('howHeard', e.target.value)} /></div>
+      <div className="f"><label htmlFor="howHeard">How did you hear about us? (optional)</label><input id="howHeard" maxLength={200} value={form.howHeard} onChange={e => set('howHeard', e.target.value)} /></div>
 
       <div style={{ position: 'absolute', left: '-9999px' }} aria-hidden="true">
         <label>Leave this empty<input tabIndex={-1} autoComplete="off" value={form.trap} onChange={e => set('trap', e.target.value)} /></label>
