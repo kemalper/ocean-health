@@ -8,9 +8,9 @@ import { db, storage } from '@/app/lib/firebase'
 import { makeCaseRef } from '@/app/lib/caseRef'
 import { PROCEDURES } from '@/app/lib/procedures'
 
-// Online submission is switched off until the 'enquiries' records-review rule and the Storage
-// 'oht/' rule are deployed and tested (docs/records-review-rules-draft.md).
-const ONLINE_SUBMISSION_ENABLED = false
+// Online submission depends on the 'enquiries' records-review rule and the Storage 'oht/' rule
+// (docs/records-review-rules-draft.md). Set to false to show the WhatsApp/email notice instead.
+const ONLINE_SUBMISSION_ENABLED = true
 const WA_URL = 'https://wa.me/447441904858?text=Hello%2C%20I%27d%20like%20to%20request%20a%20package%20quote'
 
 const EXTRA: { slug: string; name: string }[] = [

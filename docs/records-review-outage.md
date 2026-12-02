@@ -1,10 +1,11 @@
-# /records-review: online submission temporarily switched off
+# /records-review: online submission outage (December 2026)
 
-Status: online submission **disabled** (December 2026). The page shows a notice asking patients
-to send records via WhatsApp or email to info@oceanhealthtravel.com.
+Status: **re-enabled** with the fix below (branch records-review-fix). From early December 2026 until
+then, the page showed a notice asking patients to send records via WhatsApp or email.
 
-Switch: `ONLINE_SUBMISSION_ENABLED` in `app/records-review/RecordsForm.tsx`. The form code is
-still there; do **not** set it to `true` until the fix below is implemented and the rules are deployed.
+Switch: `ONLINE_SUBMISSION_ENABLED` in `app/records-review/RecordsForm.tsx`. Set it to `false` to
+show the notice again (for example if the rules are rolled back). The original copy below was
+restored when the form was switched back on.
 
 ## Why it fails
 
