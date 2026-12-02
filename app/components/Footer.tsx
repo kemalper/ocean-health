@@ -47,6 +47,7 @@ export default function Footer({ note }: { note?: string }) {
               <Link href="/faq">FAQ</Link>
               <Link href="/patient-charter">Patient charter</Link>
               <Link href="/if-something-goes-wrong">If something goes wrong</Link>
+              <Link href="/pre-operative-assessment">Pre-operative assessment (plastic surgery)</Link>
               <Link href="/contact">Contact</Link>
             </nav>
             <nav aria-label="Legal">
