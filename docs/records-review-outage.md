@@ -34,7 +34,15 @@ retry, uploading the files again under a new ref.
 Action for the owner: check Storage `patients/*/documents/` for orphaned non-DBS uploads (refs with
 no matching `cases` document) and delete them.
 
-## Planned fix (not implemented)
+## Fix status
+
+The fix below is implemented in `RecordsForm.tsx` (switch still off). The tested rules and the
+deploy/re-enable steps are in `docs/records-review-rules-draft.md`. Differences from the original
+plan: the enquiry lists its file paths before upload (so no later update is needed), and the Storage
+rule also checks the enquiry's source and a 2-hour upload window. The mail reuses the
+`Yeni OHT talebi` subject, so the `mail` rule does not change.
+
+## Planned fix (original notes)
 
 1. Write to Firestore `enquiries` (as the /quote quick enquiry does), with **document ID = caseRef**,
    `sourceChannel: 'oht-records-review'` and a fixed key list validated by rules.
