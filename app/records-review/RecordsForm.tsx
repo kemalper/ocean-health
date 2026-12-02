@@ -7,6 +7,11 @@ import { ref as storageRef, uploadBytes } from 'firebase/storage'
 import { db, storage } from '@/app/lib/firebase'
 import { PROCEDURES } from '@/app/lib/procedures'
 
+// Online submission is switched off: the deployed Firebase rules reject this form (see
+// docs/records-review-outage.md). Set to true only after the planned fix is in place.
+const ONLINE_SUBMISSION_ENABLED = false
+const WA_URL = 'https://wa.me/447441904858?text=Hello%2C%20I%27d%20like%20to%20request%20a%20package%20quote'
+
 const REF_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 function makeCaseRef(): string {
   const arr = new Uint32Array(6)
@@ -179,6 +184,21 @@ export default function RecordsForm() {
           {doneRef !== 'DONE' && <p>Your reference is <b>{doneRef}</b>. Keep it if you contact us.</p>}
           <p>We pass your information to the treating team and come back to you with their view and a package quote. For neurosurgery the treating neurosurgeon reviews your imaging first. This is not a medical consultation, and in an emergency you should use emergency services.</p>
           <a className="btn" href={wa} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
+        </div>
+      </div>
+    )
+  }
+
+  if (!ONLINE_SUBMISSION_ENABLED) {
+    return (
+      <div className="rf">
+        <style>{CSS}</style>
+        <div className="done" role="status">
+          <p>Our online records form is temporarily unavailable. Please send your records via WhatsApp or email.</p>
+          <p style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center', margin: 0 }}>
+            <a className="btn" href={WA_URL} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
+            <a href="mailto:info@oceanhealthtravel.com" style={{ color: '#0559F0', textDecoration: 'underline', fontWeight: 600, padding: '12px 0' }}>info@oceanhealthtravel.com</a>
+          </p>
         </div>
       </div>
     )
