@@ -24,6 +24,7 @@ const CHANGES = [
 
 export default function ProcedurePage({ p }: { p: Procedure }) {
   const cat = p.category ?? PLASTIC
+  const isPlastic = cat === PLASTIC
   const wa = `https://wa.me/447441904858?text=${encodeURIComponent(`Hello, I'd like to enquire about ${p.name.toLowerCase()} in Istanbul`)}`
   const SITE = 'https://www.oceanhealthtravel.com'
   const jsonLd = {
@@ -137,6 +138,7 @@ export default function ProcedurePage({ p }: { p: Procedure }) {
               <div className="actions">
                 <a href={wa} target="_blank" rel="noopener noreferrer" className="btn">Request your package quote</a>
                 <a href="#faq" className="link">Read FAQs ↓</a>
+                {isPlastic && <Link href="/pre-operative-assessment" className="link">Pre-operative assessment →</Link>}
               </div>
             </div>
             <div className="card">
@@ -228,7 +230,7 @@ export default function ProcedurePage({ p }: { p: Procedure }) {
             <p>Tell us what you are considering. We aim to send your package quote within about 48 hours. Hospital and surgeon confirmed in writing before you pay.</p>
             <a href={wa} target="_blank" rel="noopener noreferrer" className="btn">Request your package quote</a>
             <p style={{ marginTop: '1.25rem', marginBottom: 0, color: 'rgba(255,255,255,.7)', fontSize: 14 }}>
-              Prefer to send photos or records? <Link href={`/records-review?procedure=${p.slug}`} style={{ color: '#fff', borderBottom: '1px solid rgba(255,255,255,.6)' }}>Send your details for review</Link>
+              Prefer a short online form? <Link href={`/quote?procedure=${p.slug}`} style={{ color: '#fff', borderBottom: '1px solid rgba(255,255,255,.6)' }}>Request a quote online</Link>
             </p>
           </div>
         </div>
