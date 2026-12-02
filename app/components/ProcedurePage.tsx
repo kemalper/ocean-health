@@ -230,7 +230,7 @@ export default function ProcedurePage({ p }: { p: Procedure }) {
             <p>Tell us what you are considering. We aim to send your package quote within 48 hours of receiving the information we need. Hospital and surgeon confirmed in writing before you pay.</p>
             <a href={wa} target="_blank" rel="noopener noreferrer" className="btn">Request your package quote</a>
             <p style={{ marginTop: '1.25rem', marginBottom: 0, color: 'rgba(255,255,255,.7)', fontSize: 14 }}>
-              Prefer a short online form? <Link href={`/quote?procedure=${p.slug}`} style={{ color: '#fff', borderBottom: '1px solid rgba(255,255,255,.6)' }}>Request a quote online</Link>
+              Prefer to send photos or records? <Link href={`/records-review?procedure=${p.slug}`} style={{ color: '#fff', borderBottom: '1px solid rgba(255,255,255,.6)' }}>Send your details for review</Link>
             </p>
           </div>
         </div>

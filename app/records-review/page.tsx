@@ -20,7 +20,7 @@ export default function Page() {
           Send your details for review.
         </h1>
         <p style={{ color: '#475569', fontSize: 17, maxWidth: 680, margin: '0 0 2rem' }}>
-          Tell us what you are considering and send any photos or records you have on WhatsApp or by email. We pass them to the treating team and come back with a package quote. This is not a medical consultation.
+          Tell us what you are considering and upload any photos or records you have. We pass them to the treating team and come back with their view and a package quote. This takes about three minutes and is not a medical consultation.
         </p>
         <Suspense fallback={null}>
           <RecordsForm />
