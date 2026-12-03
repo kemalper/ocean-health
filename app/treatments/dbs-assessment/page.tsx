@@ -175,7 +175,7 @@ export default async function DbsAssessmentPage() {
         <footer>
           <div className="inner">
             <div className="footer-legal">
-              © {new Date().getFullYear()} SurgiCheck ·{' '}
+              © {new Date().getFullYear()} SurgiCheck, operated by Ocean Health &amp; Travel Ltd (Company no. 16186647) ·{' '}
               <a href="https://www.surgicheck.net/privacy-en.html" target="_blank" rel="noopener" style={{color:'#555'}}>Privacy Notice</a> ·{' '}
               surgicheck.net<br />
               <em>SurgiCheck collects information for the treating clinician. All clinical decisions, including suitability for surgery, rest with the treating clinician. This form is not a medical consultation. Not suitable for emergencies.</em>
