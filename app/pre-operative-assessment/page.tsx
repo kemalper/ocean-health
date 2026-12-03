@@ -142,7 +142,7 @@ export default function PreOpAssessmentPage() {
               <div className="surgicheck-box">
                 <div className="surgicheck-logo">
                   <div className="surgicheck-name">SurgiCheck</div>
-                  <div className="surgicheck-tag">Powered by</div>
+                  <div className="surgicheck-tag">Our tool</div>
                 </div>
                 <p style={{fontSize:'14px',color:'#666',lineHeight:1.75,fontWeight:300,marginBottom:'1.25rem'}}>
                   SurgiCheck is a pre-operative questionnaire and consent documentation platform developed and operated by Ocean Health &amp; Travel Ltd. It collects your answers in a structured way, helps prepare the consent documents for your surgeon, and supports follow-up after surgery.

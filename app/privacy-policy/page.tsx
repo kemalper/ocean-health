@@ -45,13 +45,16 @@ export default function PrivacyPolicy() {
         <div className="inner">
           <div className="kicker">Legal</div>
           <h1>Privacy Policy</h1>
-          <div className="updated">Last updated: October 2026</div>
+          <div className="updated">Last updated: December 2026</div>
         </div>
       </div>
 
       <div className="content">
         <h2>Who we are</h2>
         <p>Ocean Health &amp; Travel Ltd (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;) is registered in England &amp; Wales (Company no. 16186647), with registered office at 17 Green Lanes, London, N16 9BS. We are registered with the Information Commissioner&apos;s Office (ICO) as a data controller under UK GDPR.</p>
+
+        <h2>SurgiCheck</h2>
+        <p>SurgiCheck, the pre-operative questionnaire we offer for plastic surgery and deep brain stimulation (DBS) patients, is developed and operated by Ocean Health &amp; Travel Ltd. For the clinical information you give in SurgiCheck, the clinic where you have your consultation is the data controller and we act as its data processor, as set out in the <a href="https://www.surgicheck.net/privacy-en.html" target="_blank" rel="noopener noreferrer" style={{color:'#0559F0',fontWeight:500}}>SurgiCheck privacy notice</a>. This policy covers the other information we hold about you as your medical tourism coordinator.</p>
 
         <h2>What data we collect</h2>
         <ul>
