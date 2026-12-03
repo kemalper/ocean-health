@@ -178,7 +178,7 @@ export default async function DbsAssessmentPage() {
               © {new Date().getFullYear()} SurgiCheck ·{' '}
               <a href="https://www.surgicheck.net/privacy-en.html" target="_blank" rel="noopener" style={{color:'#555'}}>Privacy Notice</a> ·{' '}
               surgicheck.net<br />
-              <em>SurgiCheck is a Clinical Decision Support System. It does not diagnose, prescribe, or make surgical decisions. This form is not a medical consultation. All clinical responsibility remains with the treating clinician. Not suitable for emergencies.</em>
+              <em>SurgiCheck collects information for the treating clinician. All clinical decisions, including suitability for surgery, rest with the treating clinician. This form is not a medical consultation. Not suitable for emergencies.</em>
             </div>
           </div>
         </footer>
@@ -190,7 +190,7 @@ export default async function DbsAssessmentPage() {
               London: 17 Green Lanes, N16 9BS ·{' '}
               <a href="mailto:info@oceanhealthtravel.com" style={{color:'#555'}}>info@oceanhealthtravel.com</a> ·{' '}
               <a href="tel:+447441904858" style={{color:'#555'}}>+44 7441 904858</a><br />
-              Flights not included · No coordination fee charged to patients · Coordinator, not a medical provider · Elective procedures only<br />
+              Flights not included · No coordination fee charged to patients · Coordinator, not a medical provider · Planned (non-emergency) treatment only<br />
               <em>Ocean Health &amp; Travel does not provide medical advice. This form is not a medical consultation. All clinical decisions rest with the treating neurosurgical team. Not suitable for emergencies.</em>
             </div>
           </div>
