@@ -40,6 +40,8 @@ export default function PreOpAssessmentPage() {
         .two-col{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
         .prose p{font-size:15px;color:#444;line-height:1.85;margin-bottom:1.25rem;font-weight:300}
         .prose h3{margin-top:2rem;margin-bottom:.75rem}
+        .next-steps{padding-left:1.25rem;margin-bottom:1.25rem}
+        .next-steps li{font-size:15px;color:#444;line-height:1.75;margin-bottom:.5rem;font-weight:300}
         .feature-list{display:flex;flex-direction:column;gap:.75rem;margin-top:1.5rem}
         .feature-item{display:flex;align-items:flex-start;gap:12px;padding:1rem 1.25rem;background:#fff;border:1px solid #DCE6F5;border-radius:12px}
         .feature-icon{width:36px;height:36px;border-radius:9px;background:#E6EFFE;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#0559F0}
@@ -78,6 +80,9 @@ export default function PreOpAssessmentPage() {
             <a href={START_URL} target="_blank" rel="noopener noreferrer" className="btn-start">
               Start pre-operative assessment &rarr;
             </a>
+            <p style={{fontSize:'13px',color:'rgba(255,255,255,.92)',margin:'.75rem 0 0'}}>
+              Opens SurgiCheck (surgicheck.net) in a new tab.
+            </p>
             <p style={{fontSize:'14px',color:'rgba(255,255,255,.92)',margin:'1rem 0 1.75rem'}}>
               Considering deep brain stimulation? Use the <Link href="/treatments/dbs-assessment" style={{color:'#fff',textDecoration:'underline',fontWeight:600}}>DBS pre-assessment</Link>.
             </p>
@@ -96,9 +101,6 @@ export default function PreOpAssessmentPage() {
           <div className="two-col">
             <div className="prose">
               <h2>Why a pre-operative assessment matters</h2>
-              <p>
-                In the UK, <strong>Montgomery v Lanarkshire (2015)</strong> set the standard that patients should be told about the risks that matter to them personally. A structured assessment helps your surgeon have that conversation with you before you travel.
-              </p>
               <p>
                 Answering questions about your health and medicines in advance means your surgeon knows about you before you arrive in Istanbul. Your surgeon can consider your suitability for surgery before you travel and tell you if anything needs to be checked or discussed first. The final decision is always made by your surgeon.
               </p>
@@ -124,7 +126,7 @@ export default function PreOpAssessmentPage() {
                   {
                     icon: <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>,
                     t: 'A short online form',
-                    d: 'The form is short and can be completed from home. Your answers are reviewed only by your treating surgeon, before your consultation.'
+                    d: 'The form is short and can be completed from home. Only your treating surgeon reviews your answers clinically, before your consultation.'
                   },
                 ].map(f => (
                   <div key={f.t} className="feature-item">
@@ -136,6 +138,14 @@ export default function PreOpAssessmentPage() {
                   </div>
                 ))}
               </div>
+
+              <h3>What happens next</h3>
+              <ol className="next-steps">
+                <li>You complete the SurgiCheck questionnaire.</li>
+                <li>Your treating surgeon reviews your answers and tells you if anything needs to be checked or discussed before you travel.</li>
+                <li>We aim to send your package quote within 48 hours of receiving the information we need.</li>
+              </ol>
+              <p>Would you like a price first? <Link href="/quote?procedure=plastic-surgery-istanbul" style={{color:'#0559F0',fontWeight:500,textDecoration:'underline'}}>Request a package quote</Link>.</p>
             </div>
 
             <div>
@@ -147,12 +157,18 @@ export default function PreOpAssessmentPage() {
                 <p style={{fontSize:'14px',color:'#666',lineHeight:1.75,fontWeight:300,marginBottom:'1.25rem'}}>
                   SurgiCheck is a pre-operative questionnaire and consent documentation platform developed and operated by Ocean Health &amp; Travel Ltd. It collects your answers in a structured way, helps prepare the consent documents for your surgeon, and supports follow-up after surgery.
                 </p>
+                <p style={{fontSize:'14px',color:'#666',lineHeight:1.75,fontWeight:300,marginBottom:'1.25rem'}}>
+                  Ocean Health &amp; Travel runs SurgiCheck and also coordinates your treatment. Our commercial arrangements are with partner hospitals, and we charge patients no coordination fee. Clinical decisions are made only by your surgeon.
+                </p>
                 <p style={{fontSize:'14px',color:'#666',lineHeight:1.75,fontWeight:300,marginBottom:'1.5rem'}}>
-                  The assessment is free for aesthetic (plastic) surgery patients of Ocean Health &amp; Travel. With your consent, your answers are sent to your treating surgeon in Istanbul. They are reviewed only by your treating surgeon.
+                  The assessment is free for aesthetic (plastic) surgery patients of Ocean Health &amp; Travel. With your consent, your answers are sent to your treating surgeon in Istanbul. Only your surgeon reviews them clinically; our team handles them only to run the system.
                 </p>
                 <a href={START_URL} target="_blank" rel="noopener noreferrer" style={{display:'inline-flex',alignItems:'center',gap:'8px',background:'#0559F0',color:'#fff',padding:'13px 24px',borderRadius:'10px',fontSize:'14px',fontWeight:600,fontFamily:'Inter,sans-serif',transition:'all .2s'}}>
                   Start pre-operative assessment &rarr;
                 </a>
+                <p style={{fontSize:'13px',color:'#475569',lineHeight:1.6,margin:'.75rem 0 0'}}>
+                  Opens SurgiCheck (surgicheck.net) in a new tab. See the <a href="https://www.surgicheck.net/privacy-en.html" target="_blank" rel="noopener noreferrer" style={{color:'#0559F0',textDecoration:'underline'}}>SurgiCheck privacy notice</a>.
+                </p>
                 <div className="disclaimer">
                   <strong>Important:</strong> SurgiCheck collects information for your surgeon. It does not give you a diagnosis or treatment advice, and it does not decide whether you are suitable for surgery: your treating surgeon reviews your answers and makes all clinical decisions. Ocean Health &amp; Travel does not provide medical advice.
                 </div>
@@ -166,6 +182,9 @@ export default function PreOpAssessmentPage() {
                 <a href={WA_URL} target="_blank" rel="noopener noreferrer" style={{display:'inline-flex',alignItems:'center',gap:'8px',background:'transparent',color:'#0559F0',border:'1px solid #0559F0',padding:'11px 20px',borderRadius:'9px',fontSize:'13px',fontWeight:500,fontFamily:'Inter,sans-serif'}}>
                   💬 Ask via WhatsApp
                 </a>
+                <p style={{fontSize:'14px',color:'#475569',lineHeight:1.7,margin:'1rem 0 0'}}>
+                  Or call <a href="tel:+447441904858" style={{color:'#0559F0',fontWeight:600}}>+44 7441 904858</a> or email <a href="mailto:info@oceanhealthtravel.com" style={{color:'#0559F0',fontWeight:600}}>info@oceanhealthtravel.com</a>.
+                </p>
               </div>
             </div>
           </div>
@@ -176,7 +195,7 @@ export default function PreOpAssessmentPage() {
         <div className="inner">
           <div className="cta-card">
             <h2>Ready to start your assessment?</h2>
-            <p>Free for aesthetic (plastic) surgery patients of Ocean Health &amp; Travel. A short online form, reviewed only by your treating surgeon before your consultation.</p>
+            <p>Free for aesthetic (plastic) surgery patients of Ocean Health &amp; Travel. A short online form, reviewed clinically only by your treating surgeon before your consultation.</p>
             <a href={START_URL} target="_blank" rel="noopener noreferrer" className="btn-start">
               Start pre-operative assessment &rarr;
             </a>
