@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 
-type Group = { title: string; sub: string; items: [string, string][]; all?: [string, string]; tint?: boolean }
+type Group = { title: string; sub: string; price?: string; items: [string, string][]; all?: [string, string]; tint?: boolean }
 const T = '/treatments/'
 const GROUPS: Group[] = [
   { title: 'Plastic surgery', sub: 'Breast, body and face', items: [
@@ -17,7 +17,7 @@ const GROUPS: Group[] = [
   { title: 'Dental', sub: 'Implants and dental treatment', items: [
     ['Dental implants', T + 'dental-implants-turkey'], ['Dental treatment', T + 'dental-istanbul'],
   ] },
-  { title: 'Aesthetic medicine', sub: 'Non-surgical: Hydrafacial, mesotherapy, Scarlet X, PRP and PRF, microneedling, peels. From £180.', items: [],
+  { title: 'Aesthetic medicine', sub: 'Non-surgical: Hydrafacial, mesotherapy, Scarlet X, PRP and PRF, microneedling, peels.', price: 'From £180.', items: [],
     all: ['Aesthetic medicine', T + 'aesthetic-medicine-istanbul'] },
   { title: 'More treatments', sub: 'Other specialties', items: [
     ['Hair transplant', T + 'hair-transplant-istanbul'], ['Eye surgery', T + 'ophthalmology-istanbul'],
@@ -26,7 +26,8 @@ const GROUPS: Group[] = [
   ] },
 ]
 
-export default function Nav({ transparent = false }: { transparent?: boolean }) {
+export default function Nav({ transparent = false, hidePrices = false }: { transparent?: boolean; hidePrices?: boolean }) {
+  const subOf = (g: Group) => (g.price && !hidePrices ? `${g.sub} ${g.price}` : g.sub)
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [mega, setMega] = useState(false)
@@ -145,7 +146,7 @@ export default function Nav({ transparent = false }: { transparent?: boolean }) 
             {GROUPS.map(g => (
               <div key={g.title} className={`mcol${g.tint ? ' tint' : ''}`}>
                 <h4>{g.title}</h4>
-                <p className="msub">{g.sub}</p>
+                <p className="msub">{subOf(g)}</p>
                 {g.items.map(([l, h]) => <a key={h} href={h}>{l}</a>)}
                 {g.all && <a className="mall" href={g.all[1]}>{g.all[0]} →</a>}
               </div>
@@ -161,7 +162,7 @@ export default function Nav({ transparent = false }: { transparent?: boolean }) 
         {GROUPS.map(g => (
           <details key={g.title} className="mg">
             <summary>{g.title}</summary>
-            <p className="mg-sub">{g.sub}</p>
+            <p className="mg-sub">{subOf(g)}</p>
             {g.items.map(([l, h]) => <a key={h} href={h} onClick={() => setOpen(false)}>{l}</a>)}
             {g.all && <a className="mall" href={g.all[1]} onClick={() => setOpen(false)}>{g.all[0]} →</a>}
           </details>
