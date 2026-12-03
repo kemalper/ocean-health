@@ -156,7 +156,7 @@ export default async function DbsAssessmentPage() {
           <h1>DBS Pre-Assessment</h1>
           {isSurgiCheck ? (
             <p className="hero-sub">
-              Please complete this form as fully as possible. Your answers help assess whether DBS surgery may be appropriate for you. This can be completed by the patient or a family member.
+              Please complete this form as fully as possible. Your answers are sent to the treating neurosurgical team, who review them before any consultation. This can be completed by the patient or a family member.
             </p>
           ) : (
             <p className="hero-sub">

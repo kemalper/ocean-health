@@ -70,7 +70,7 @@ export default function PreOpAssessmentPage() {
             <div className="kicker">Pre-operative assessment</div>
             <h1>Prepare for your consultation<br /><em>before you travel.</em></h1>
             <p className="hero-sub">
-              Ocean Health &amp; Travel has partnered with SurgiCheck to offer a structured pre-operative questionnaire for patients planning plastic surgery in Istanbul. Your answers go to your treating surgeon before you travel, at no charge.
+              Ocean Health &amp; Travel offers SurgiCheck, a structured pre-operative questionnaire for patients planning plastic surgery in Istanbul. Your answers go to your treating surgeon before you travel, at no charge.
             </p>
             <div style={{background:'rgba(10,33,80,.5)',border:'1px solid rgba(255,255,255,.3)',borderRadius:'12px',padding:'1rem 1.25rem',color:'#fff',fontSize:'15px',lineHeight:1.65,maxWidth:'560px',marginBottom:'1.75rem'}}>
               <strong>Who is this for?</strong> This pre-operative assessment is for aesthetic (plastic) surgery patients. For any other treatment, <Link href="/contact" style={{color:'#fff',textDecoration:'underline',fontWeight:600}}>contact us</Link> and we will advise how to start.
@@ -145,7 +145,7 @@ export default function PreOpAssessmentPage() {
                   <div className="surgicheck-tag">Powered by</div>
                 </div>
                 <p style={{fontSize:'14px',color:'#666',lineHeight:1.75,fontWeight:300,marginBottom:'1.25rem'}}>
-                  SurgiCheck is a pre-operative questionnaire and consent documentation platform developed by a physician. It collects your answers in a structured way, helps prepare the consent documents for your surgeon, and supports follow-up after surgery.
+                  SurgiCheck is a pre-operative questionnaire and consent documentation platform developed and operated by Ocean Health &amp; Travel Ltd. It collects your answers in a structured way, helps prepare the consent documents for your surgeon, and supports follow-up after surgery.
                 </p>
                 <p style={{fontSize:'14px',color:'#666',lineHeight:1.75,fontWeight:300,marginBottom:'1.5rem'}}>
                   The assessment is free for aesthetic (plastic) surgery patients of Ocean Health &amp; Travel. With your consent, your answers are sent to your treating surgeon in Istanbul. They are reviewed only by your treating surgeon.
@@ -154,7 +154,7 @@ export default function PreOpAssessmentPage() {
                   Start pre-operative assessment &rarr;
                 </a>
                 <div className="disclaimer">
-                  <strong>Important:</strong> SurgiCheck collects information for your surgeon. It does not diagnose, recommend treatment or decide whether you are suitable for surgery: your treating surgeon reviews your answers and makes all clinical decisions. Ocean Health &amp; Travel does not provide medical advice.
+                  <strong>Important:</strong> SurgiCheck collects information for your surgeon. It does not give you a diagnosis or treatment advice, and it does not decide whether you are suitable for surgery: your treating surgeon reviews your answers and makes all clinical decisions. Ocean Health &amp; Travel does not provide medical advice.
                 </div>
               </div>
 
