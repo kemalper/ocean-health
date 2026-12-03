@@ -7,7 +7,7 @@ import Footer from '@/app/components/Footer'
 export const metadata: Metadata = {
   alternates: { canonical: '/pre-operative-assessment' },
   title: 'Pre-Operative Assessment | Ocean Health & Travel',
-  description: 'A short pre-operative questionnaire for plastic surgery patients travelling to Istanbul. Your answers go to your treating surgeon before you travel. Powered by SurgiCheck.',
+  description: 'A short pre-operative questionnaire for plastic surgery patients travelling to Istanbul. Your answers go to your treating surgeon before you travel, through SurgiCheck, our pre-operative questionnaire.',
 }
 
 const WA_URL = 'https://wa.me/447441904858?text=Hello%2C%20I%20have%20a%20question%20about%20the%20pre-operative%20assessment%20process'
